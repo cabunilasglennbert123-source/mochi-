@@ -1,0 +1,16 @@
+# Private settings (database and Gmail passwords)
+includes/config.local.php
+
+# Photos, videos and other private data
+uploads/*
+!uploads/.htaccess
+data/*
+!data/.htaccess
+
+# Your own Apache file (use .htaccess.example as the template)
+/.htaccess
+
+# Test files and packages
+test.php
+debug.php
+*.zip

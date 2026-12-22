@@ -1,0 +1,72 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(40) NOT NULL UNIQUE,
+  display_name VARCHAR(60) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  emoji VARCHAR(16) NOT NULL DEFAULT '💗',
+  created_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS settings (
+  k VARCHAR(60) NOT NULL PRIMARY KEY,
+  v TEXT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS albums (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  cover_photo_id INT UNSIGNED NULL,
+  created_by INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS photos (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  file VARCHAR(40) NOT NULL,
+  ext VARCHAR(8) NOT NULL,
+  orig_name VARCHAR(255) NOT NULL DEFAULT '',
+  mime VARCHAR(40) NOT NULL DEFAULT '',
+  hash CHAR(40) NOT NULL,
+  width INT UNSIGNED NOT NULL DEFAULT 0,
+  height INT UNSIGNED NOT NULL DEFAULT 0,
+  bytes INT UNSIGNED NOT NULL DEFAULT 0,
+  caption VARCHAR(500) NOT NULL DEFAULT '',
+  place VARCHAR(160) NOT NULL DEFAULT '',
+  tags VARCHAR(300) NOT NULL DEFAULT '',
+  taken_at DATETIME NOT NULL,
+  unlock_at DATETIME NULL,
+  album_id INT UNSIGNED NULL,
+  uploaded_by INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uq_hash (hash),
+  KEY idx_taken (taken_at),
+  KEY idx_album (album_id),
+  KEY idx_place (place),
+  KEY idx_unlock (unlock_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS favorites (
+  user_id INT UNSIGNED NOT NULL,
+  photo_id INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (user_id, photo_id),
+  KEY idx_photo (photo_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS notes (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  photo_id INT UNSIGNED NULL,
+  user_id INT UNSIGNED NOT NULL,
+  body TEXT NOT NULL,
+  unlock_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_photo (photo_id),
+  KEY idx_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ip VARCHAR(45) NOT NULL,
+  attempted_at DATETIME NOT NULL,
+  KEY idx_ip (ip, attempted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

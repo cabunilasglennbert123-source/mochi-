@@ -1,0 +1,24 @@
+# Mochi: optional Apache settings. To use them, rename this file to .htaccess
+# If you ever get a "500 Internal Server Error" after renaming, delete the php_value lines
+# and set the limits in php.ini (or .user.ini) instead.
+
+<IfModule mod_php.c>
+  php_value upload_max_filesize 512M
+  php_value post_max_size 520M
+  php_value memory_limit 768M
+  php_value max_execution_time 900
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "same-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
